@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* "Anti-gravity" Light Mode: Clean, Airy, Trustworthy */
+    --background: 210 40% 98%;
+    /* Softest Blue-White */
+    --foreground: 222 47% 11%;
+    /* Deep Navy Text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 225 70% 55%;
+    /* Gemini Blue-Purple */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 260 60% 96%;
+    /* Very Light Purple surface */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 60% 96%;
+    /* Very Light Blue surface */
+    --accent-foreground: 225 70% 55%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 225 70% 55%;
+
+    --radius: 0.75rem;
+    /* More rounded, friendly/modern feel */
+  }
+
+  .dark {
+    /* "Deep Space" Dark Mode: Professional, Calm, High Contrast */
+    --background: 222 47% 11%;
+    /* Deep Navy */
+    --foreground: 210 40% 98%;
+
+    --card: 224 40% 14%;
+    /* Slightly lighter navy card */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 40% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 225 70% 65%;
+    /* Lighter Vibrancy for Dark Mode */
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 224 30% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 224 30% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 224 30% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 224 30% 20%;
+    --input: 224 30% 20%;
+    --ring: 225 70% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Subtle global gradient for the "Anti-gravity" feel */
+    background-image: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--secondary)));
+    min-height: 100vh;
+  }
+}
