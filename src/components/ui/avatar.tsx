@@ -20,7 +20,7 @@ const Avatar = React.forwardRef<
                 <img
                     src={src}
                     alt="Avatar"
-                    className="aspect-square h-full w-full object-cover"
+                    className="aspect-square h-full w-full object-contain bg-white"
                     onError={() => setHasError(true)}
                 />
             ) : (

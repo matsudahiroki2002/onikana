@@ -84,7 +84,7 @@ export function AppLayout() {
                             </div>
                             <div className="text-sm">
                                 <p className="font-semibold text-foreground group-hover:text-primary transition-colors">{currentUserRole === 'COMPANY' ? "山田 太郎" : "佐藤 健一"}</p>
-                                <p className="text-muted-foreground text-xs">{currentUserRole === 'COMPANY' ? "株式会社Example" : "営業顧問"}</p>
+                                <p className="text-muted-foreground text-xs">{currentUserRole === 'COMPANY' ? "TechNova株式会社" : "営業顧問"}</p>
                             </div>
                         </div>
                     </div>

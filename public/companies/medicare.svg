@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <rect width="200" height="60" fill="white" />
+  <!-- Abstract Cross Symbol -->
+  <circle cx="30" cy="30" r="20" fill="#ffe4e6" />
+  <rect x="25" y="15" width="10" height="30" fill="#e11d48" rx="2" />
+  <rect x="15" y="25" width="30" height="10" fill="#e11d48" rx="2" />
+  
+  <text x="60" y="38" font-family="Helvetica, sans-serif" font-weight="bold" font-size="26" fill="#1f2937">MediCare</text>
+  <text x="60" y="52" font-family="Helvetica, sans-serif" font-size="10" fill="#9ca3af" letter-spacing="1">SYSTEMS</text>
+</svg>

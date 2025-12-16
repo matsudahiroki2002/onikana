@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0f766e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2dd4bf;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="60" fill="#f0fdfa" />
+  <text x="50%" y="40" font-family="Times New Roman, serif" font-weight="bold" font-size="32" fill="url(#grad2)" text-anchor="middle" letter-spacing="2">
+    FUTURE
+  </text>
+  <line x1="20" y1="50" x2="180" y2="50" stroke="#0f766e" stroke-width="2" />
+</svg>

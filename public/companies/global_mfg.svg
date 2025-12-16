@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <rect width="200" height="60" fill="#ffffff" />
+  <path d="M20 10 L50 10 L40 50 L10 50 Z" fill="#1e293b" />
+  <path d="M55 10 L85 10 L75 50 L45 50 Z" fill="#475569" />
+  <text x="95" y="42" font-family="Verdana, sans-serif" font-weight="bold" font-size="24" fill="#1e293b" letter-spacing="1">GLOBAL</text>
+  <text x="95" y="52" font-family="Verdana, sans-serif" font-size="8" fill="#64748b" letter-spacing="2">MANUFACTURING</text>
+</svg>

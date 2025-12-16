@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { AppProvider } from "@/context/AppContext"
 import { AppLayout } from "@/components/layout/AppLayout"
 import LandingPage from "@/pages/LandingPage"
@@ -23,7 +23,7 @@ function App() {
             <Route path="/advisors/:id" element={<AdvisorDetailPage />} />
             <Route path="/companies/:id" element={<CompanyDetailPage />} />
             <Route path="/requests" element={<RequestListPage />} />
-            <Route path="/messages" element={<Navigate to="/requests" replace />} />
+            <Route path="/messages" element={<ChatPage />} />
             <Route path="/messages/:id" element={<ChatPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>

@@ -30,6 +30,7 @@ export interface Company {
     industry: string
     scale: string
     issues: string[]
+    avatar?: string
 }
 
 export interface Review {

@@ -57,17 +57,45 @@ export default function SettingsPage() {
                                 アカウント情報
                             </CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="grid grid-cols-3 gap-4 text-sm">
-                                <div className="font-medium text-muted-foreground">会社名</div>
-                                <div className="col-span-2">{currentUser.name}</div>
+                        <CardContent className="space-y-6">
+                            {/* Company Basic */}
+                            <div className="flex items-center gap-4 border-b pb-4">
+                                <div className="h-16 w-16 rounded-full border bg-white flex items-center justify-center p-1 overflow-hidden">
+                                    <img src={currentUser.avatar || "/companies/technova.svg"} alt="Company Logo" className="h-full w-full object-contain" />
+                                </div>
+                                <div>
+                                    <h3 className="text-xl font-bold">{currentUser.name || "TechNova株式会社"}</h3>
+                                    <p className="text-sm text-muted-foreground">{currentUser.industry} | 従業員数 {currentUser.scale}</p>
+                                </div>
+                            </div>
 
-                                <div className="font-medium text-muted-foreground">業界</div>
-                                <div className="col-span-2">{currentUser.industry}</div>
+                            <div className="grid md:grid-cols-2 gap-6 text-sm">
+                                <div className="space-y-4">
+                                    <h4 className="font-semibold border-b pb-1 mb-2">担当者情報</h4>
+                                    <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
+                                        <span className="text-muted-foreground">氏名</span>
+                                        <span className="font-medium">山田 太郎</span>
+                                    </div>
+                                    <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
+                                        <span className="text-muted-foreground">部署</span>
+                                        <span className="font-medium">営業企画部</span>
+                                    </div>
+                                    <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
+                                        <span className="text-muted-foreground">メール</span>
+                                        <span>taro.yamada@technova.co.jp</span>
+                                    </div>
+                                    <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
+                                        <span className="text-muted-foreground">電話番号</span>
+                                        <span>03-1234-5678</span>
+                                    </div>
+                                </div>
 
-                                <div className="font-medium text-muted-foreground">課題</div>
-                                <div className="col-span-2 flex gap-2">
-                                    {currentUser.issues.map(i => <Badge key={i} variant="secondary">{i}</Badge>)}
+                                <div className="space-y-4">
+                                    <h4 className="font-semibold border-b pb-1 mb-2">企業課題・タグ</h4>
+                                    <div className="flex flex-wrap gap-2">
+                                        {currentUser.issues.map(i => <Badge key={i} variant="secondary">{i}</Badge>)}
+                                        <Badge variant="outline">+ タグを追加</Badge>
+                                    </div>
                                 </div>
                             </div>
                         </CardContent>

@@ -170,38 +170,95 @@ export const MOCK_ADVISORS: Advisor[] = [
 ]
 
 export const MOCK_COMPANIES: Company[] = [
-    { id: "c1", name: "TechNova株式会社", industry: "SaaS", scale: "30名", issues: ["新規開拓", "組織化"] },
-    { id: "c2", name: "グローバル製造有限会社", industry: "製造", scale: "150名", issues: ["DX推進", "海外展開"] },
-    { id: "c3", name: "Future Finance", industry: "金融", scale: "500名", issues: ["エンタープライズ開拓"] },
-    { id: "c4", name: "MediCare Systems", industry: "医療", scale: "80名", issues: ["病院開拓"] },
-    { id: "c5", name: "BuildTech Japan", industry: "建設", scale: "200名", issues: ["代理店構築"] }
+    { id: "c1", name: "TechNova株式会社", industry: "SaaS", scale: "30名", issues: ["新規開拓", "組織化"], avatar: "/companies/technova.svg" },
+    { id: "c2", name: "グローバル製造有限会社", industry: "製造", scale: "150名", issues: ["DX推進", "海外展開"], avatar: "/companies/global_mfg.svg" },
+    { id: "c3", name: "Future Finance", industry: "金融", scale: "500名", issues: ["エンタープライズ開拓"], avatar: "/companies/future_finance.svg" },
+    { id: "c4", name: "MediCare Systems", industry: "医療", scale: "80名", issues: ["病院開拓"], avatar: "/companies/medicare.svg" },
+    { id: "c5", name: "BuildTech Japan", industry: "建設", scale: "200名", issues: ["代理店構築"], avatar: "/companies/buildtech.svg" }
 ]
 
 export const MOCK_REQUESTS: Request[] = [
-    // Pre-populated requests for demo
+    // req1: SENT (Pending) - Company (c2) -> Advisor A8 (Kobayashi)
+    // Changed advisor from a1 to a8. Changed company to c2 for variety.
     {
         id: "req1",
-        advisorId: "a1",
-        companyId: "c1", // Current user
+        advisorId: "a8",
+        companyId: "c2",
         status: "SENT",
-        message: "新規開拓の体制について相談させてください。",
+        message: "建設業界のDXについて、現場への導入障壁をどう乗り越えるか相談したいです。",
         dates: ["12/20 10:00", "12/21 14:00"],
         createdAt: "2024-12-14T10:00:00",
         updatedAt: "2024-12-14T10:00:00"
     },
+    // req2: APPROVED (Active Chat) - Company (c1) -> Advisor A2 (Tanaka)
     {
         id: "req2",
         advisorId: "a2",
         companyId: "c1",
         status: "APPROVED",
-        message: "エンタープライズ向けの戦略について。",
+        message: "エンタープライズ向けの戦略について知見をお借りしたいです。",
         dates: ["12/22 13:00"],
         createdAt: "2024-12-13T10:00:00",
         updatedAt: "2024-12-13T15:00:00"
+    },
+    // req3: SCHEDULED (Active Zoom) - Company (c3) -> Advisor A5 (Mary)
+    // Changed company to c3
+    {
+        id: "req3",
+        advisorId: "a5",
+        companyId: "c3",
+        status: "SCHEDULED",
+        message: "北米市場への展開について、金融業界の観点からご相談です。",
+        dates: ["12/25 09:00"],
+        zoomUrl: "https://zoom.us/j/123456789",
+        createdAt: "2024-12-12T09:00:00",
+        updatedAt: "2024-12-12T18:00:00"
+    },
+    // req4: DONE (History) - Company (c4) -> Advisor A7 (Watanabe)
+    // Changed company to c4
+    {
+        id: "req4",
+        advisorId: "a7",
+        companyId: "c4",
+        status: "DONE",
+        message: "CS組織のKPI設定について、30分ほど壁打ちさせてください。",
+        dates: [],
+        createdAt: "2024-12-01T10:00:00",
+        updatedAt: "2024-12-05T11:00:00"
+    },
+    // req5: MATCHED (Success) - Company (c5) -> Advisor A3 (Yamamoto)
+    // Changed company to c5
+    {
+        id: "req5",
+        advisorId: "a3",
+        companyId: "c5",
+        status: "MATCHED",
+        message: "Salesforce導入支援のプロジェクトをお願いしたいです。",
+        dates: [],
+        createdAt: "2024-11-15T10:00:00",
+        updatedAt: "2024-11-20T14:00:00"
     }
 ]
 
 export const MOCK_MESSAGES: Message[] = [
-    { id: "m1", requestId: "req2", senderId: 'company', content: "承認ありがとうございます！日程の候補を送ります。", type: "TEXT", timestamp: "2024-12-13T15:05:00" },
-    { id: "m2", requestId: "req2", senderId: 'advisor', content: "ご連絡ありがとうございます。12/22 13:00で大丈夫です。", type: "TEXT", timestamp: "2024-12-13T15:10:00" }
+    // req2 Chat
+    { id: "m1", requestId: "req2", senderId: 'company', content: "承認ありがとうございます！日程の日程調整をお願いできますでしょうか。", type: "TEXT", timestamp: "2024-12-13T15:05:00" },
+    { id: "m2", requestId: "req2", senderId: 'advisor', content: "ご連絡ありがとうございます。12/22 13:00で大丈夫です。よろしくお願いします。", type: "TEXT", timestamp: "2024-12-13T15:10:00" },
+    { id: "m2_2", requestId: "req2", senderId: 'company', content: "承知いたしました。当日は資料を用意しておきます。", type: "TEXT", timestamp: "2024-12-13T15:15:00" },
+
+    // req3 Chat (Scheduled)
+    { id: "m3", requestId: "req3", senderId: 'company', content: "初めまして。北米展開の件、ぜひお話聞かせてください。", type: "TEXT", timestamp: "2024-12-12T09:05:00" },
+    { id: "m4", requestId: "req3", senderId: 'advisor', content: "もちろんです！まずは現状のプロダクトについて教えていただけますか？", type: "TEXT", timestamp: "2024-12-12T09:30:00" },
+    { id: "m5", requestId: "req3", senderId: 'company', content: "（資料送付）こちらになります。", type: "TEXT", timestamp: "2024-12-12T10:00:00" },
+    { id: "m6", requestId: "req3", senderId: 'advisor', content: "拝見しました。非常に面白いですね。では面談日程ですが、来週はいかがでしょうか？", type: "TEXT", timestamp: "2024-12-12T12:00:00" },
+    { id: "m7", requestId: "req3", senderId: 'company', content: "25日の午前中などいかがでしょう？", type: "TEXT", timestamp: "2024-12-12T13:00:00" },
+    { id: "m8", requestId: "req3", senderId: 'advisor', content: "Zoom URLを発行しました: https://zoom.us/j/123456789", type: "ACTION", timestamp: "2024-12-12T18:00:00" },
+
+    // req4 Chat (Done)
+    { id: "m9", requestId: "req4", senderId: 'company', content: "本日はありがとうございました！大変参考になりました。", type: "TEXT", timestamp: "2024-12-05T11:00:00" },
+    { id: "m10", requestId: "req4", senderId: 'advisor', content: "こちらこそありがとうございました。また何かあればいつでもご相談ください。", type: "TEXT", timestamp: "2024-12-05T11:05:00" },
+
+    // req5 Chat (Matched)
+    { id: "m11", requestId: "req5", senderId: 'advisor', content: "それでは、正式にプロジェクト開始ということでよろしくお願いします。", type: "TEXT", timestamp: "2024-11-20T14:00:00" },
+    { id: "m12", requestId: "req5", senderId: 'company', content: "はい！これから半年間、伴走よろしくお願いいたします。", type: "TEXT", timestamp: "2024-11-20T14:05:00" }
 ]
